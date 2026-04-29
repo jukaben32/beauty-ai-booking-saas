@@ -1,0 +1,1 @@
+import { NextResponse } from "next/server"; import { askClinicAgent } from "@/lib/ai/claude"; export async function POST(request: Request) { const body = await request.json().catch(() => ({})); const reply = await askClinicAgent(String(body.message ?? "")); return NextResponse.json({ ok: true, reply }); }

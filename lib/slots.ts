@@ -1,0 +1,1 @@
+export function getAvailableSlots() { return ["09:00", "10:00", "11:30", "14:00", "15:30"]; }

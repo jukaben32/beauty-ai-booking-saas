@@ -1,0 +1,1 @@
+import { NextResponse } from "next/server"; export async function POST() { return NextResponse.json({ ok: true }); } export async function GET() { return NextResponse.redirect(new URL("/", "http://localhost:3000")); }

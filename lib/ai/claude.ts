@@ -1,0 +1,1 @@
+export async function askClinicAgent(message: string) { const lower = message.toLowerCase(); if (lower.includes("book") || lower.includes("appointment") || lower.includes("cita")) return "I can help book an appointment. Please choose a service, date, and available time."; return "Our clinic offers general consultations, follow-up visits, and telehealth check-ins."; }
