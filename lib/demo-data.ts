@@ -1,50 +1,105 @@
 import type { Appointment, ClinicService, ClinicSettings, Patient } from "@/types";
 
 export const clinicSettings: ClinicSettings = {
-  clinicName: "Doctor IA Clinic",
-  doctorName: "Dr. John Carter",
-  slug: "doctor-ia-clinic",
+  businessName: "Beauty IA Studio",
+  providerName: "Micheline Studio Team",
+  businessKind: "salon",
+  labels: {
+    business: "Business",
+    provider: "Specialist",
+    client: "Client",
+    services: "Services",
+  },
+  slug: "beauty-ia-studio",
   timezone: "America/Santo_Domingo",
   themeColor: "#0d9488",
   tone: "Professional and friendly",
   slotDuration: 30,
   questions: [
-    "What services do you offer?",
-    "What are your office hours?",
-    "How can I reschedule an appointment?",
+    "What services are available?",
+    "What are the business hours?",
+    "How can I reschedule a booking?",
+    "Can I book as a dental clinic, medical office, spa, salon, or barbershop?",
   ],
   availableDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
   blockedDates: ["2026-04-30"],
 };
 
+export const businessVerticals = [
+  {
+    id: "dental",
+    name: "Dental clinic",
+    services: ["Dental cleaning", "Whitening consultation", "Orthodontic evaluation"],
+  },
+  {
+    id: "medical",
+    name: "Medical office",
+    services: ["General consultation", "Follow-up visit", "Telehealth check-in"],
+  },
+  {
+    id: "spa",
+    name: "Spa",
+    services: ["Relaxing massage", "Facial treatment", "Body scrub"],
+  },
+  {
+    id: "salon",
+    name: "Beauty salon",
+    services: ["Hair styling", "Color consultation", "Manicure and pedicure"],
+  },
+  {
+    id: "barbershop",
+    name: "Barber shop",
+    services: ["Classic haircut", "Beard trim", "Haircut and beard package"],
+  },
+];
+
 export const services: ClinicService[] = [
   {
-    id: "srv-general",
-    name: "General consultation",
+    id: "srv-hair",
+    name: "Hair styling",
+    category: "Beauty salon",
     duration: 30,
     price: 50,
-    description: "First visit, symptoms review, and next-step guidance.",
+    description: "Wash, styling, and finish for everyday or event looks.",
   },
   {
-    id: "srv-followup",
-    name: "Follow-up visit",
-    duration: 30,
+    id: "srv-beard",
+    name: "Beard trim",
+    category: "Barber shop",
+    duration: 25,
     price: 35,
-    description: "Progress review for an existing treatment plan.",
+    description: "Shape, trim, and detail work for a clean profile.",
   },
   {
-    id: "srv-telehealth",
-    name: "Telehealth check-in",
-    duration: 20,
-    price: 25,
-    description: "Remote appointment for quick questions and minor concerns.",
+    id: "srv-dental",
+    name: "Dental cleaning",
+    category: "Dental clinic",
+    duration: 45,
+    price: 75,
+    description: "Routine preventive cleaning and oral health review.",
+  },
+  {
+    id: "srv-facial",
+    name: "Facial treatment",
+    category: "Spa",
+    duration: 50,
+    price: 90,
+    description: "Skin consultation, cleansing, exfoliation, and hydration.",
+  },
+  {
+    id: "srv-medical",
+    name: "General consultation",
+    category: "Medical office",
+    duration: 30,
+    price: 60,
+    description: "First visit, concern review, and next-step guidance.",
   },
 ];
 
 export const patients: Patient[] = [
   { id: "pat-001", name: "Maria Gomez", email: "maria@example.com", phone: "+1 809 555 0101", notes: "Prefers morning appointments.", visits: 3 },
-  { id: "pat-002", name: "Amit Shah", email: "amit@example.com", phone: "+1 809 555 0102", notes: "Follow-up after lab results.", visits: 2 },
-  { id: "pat-003", name: "John Smith", email: "john@example.com", phone: "+1 809 555 0103", notes: "New patient.", visits: 1 },
+  { id: "pat-002", name: "Amit Shah", email: "amit@example.com", phone: "+1 809 555 0102", notes: "Wants beard trim and haircut package.", visits: 2 },
+  { id: "pat-003", name: "John Smith", email: "john@example.com", phone: "+1 809 555 0103", notes: "New client.", visits: 1 },
 ];
 
 export const appointments: Appointment[] = [
@@ -53,7 +108,7 @@ export const appointments: Appointment[] = [
     patientName: "Maria Gomez",
     patientEmail: "maria@example.com",
     patientPhone: "+1 809 555 0101",
-    service: "General consultation",
+    service: "Hair styling",
     date: "2026-04-29",
     time: "09:00",
     duration: 30,
@@ -65,7 +120,7 @@ export const appointments: Appointment[] = [
     patientName: "Amit Shah",
     patientEmail: "amit@example.com",
     patientPhone: "+1 809 555 0102",
-    service: "Follow-up visit",
+    service: "Beard trim",
     date: "2026-04-29",
     time: "11:30",
     duration: 30,
@@ -77,7 +132,7 @@ export const appointments: Appointment[] = [
     patientName: "John Smith",
     patientEmail: "john@example.com",
     patientPhone: "+1 809 555 0103",
-    service: "Telehealth check-in",
+    service: "Dental cleaning",
     date: "2026-05-01",
     time: "15:00",
     duration: 20,

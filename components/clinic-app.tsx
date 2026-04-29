@@ -19,7 +19,7 @@ import {
   UserRound,
   UsersRound,
 } from "lucide-react";
-import { appointments as seedAppointments, clinicSettings, patients, services } from "@/lib/demo-data";
+import { appointments as seedAppointments, businessVerticals, clinicSettings, patients, services } from "@/lib/demo-data";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import type { Appointment, AppointmentStatus } from "@/types";
 
@@ -78,7 +78,7 @@ export function ClinicApp({ view }: { view: View }) {
   const addDemoAppointment = () => {
     const newAppointment: Appointment = {
       id: `APT-${1027 + appointments.length}`,
-      patientName: "New Widget Patient",
+      patientName: "New Widget Client",
       patientEmail: "patient@example.com",
       patientPhone: "+1 809 555 0199",
       service: selectedService,
@@ -121,8 +121,8 @@ export function ClinicApp({ view }: { view: View }) {
             <Stethoscope className="size-5" />
           </span>
           <span>
-            <strong className="block text-slate-950">Doctor IA</strong>
-            <span className="text-xs text-slate-500">Clinic SaaS</span>
+            <strong className="block text-slate-950">Booking IA</strong>
+            <span className="text-xs text-slate-500">Multi-service SaaS</span>
           </span>
         </Link>
         <nav className="space-y-1">
@@ -143,12 +143,12 @@ export function ClinicApp({ view }: { view: View }) {
       <main className="min-w-0">
         <header className="sticky top-0 z-10 flex items-center justify-between border-b bg-white/85 px-4 py-3 backdrop-blur lg:px-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">{clinicSettings.clinicName}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">{clinicSettings.businessName}</p>
             <h1 className="text-xl font-bold text-slate-950">{titleFor(view)}</h1>
           </div>
           <div className="hidden w-80 items-center gap-2 rounded-lg border bg-white px-3 py-2 md:flex">
             <Search className="size-4 text-slate-400" />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} className="w-full outline-none" placeholder="Search patients, appointments..." />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} className="w-full outline-none" placeholder="Search clients, bookings..." />
           </div>
         </header>
         <section className="p-4 lg:p-8">
@@ -191,7 +191,7 @@ function Landing() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Link href="/" className="flex items-center gap-3 font-bold text-slate-950">
           <span className="grid size-10 place-items-center rounded-lg gradient-brand text-white"><Sparkles className="size-5" /></span>
-          Doctor IA Agents
+          Booking IA Agents
         </Link>
         <div className="flex gap-3">
           <Link className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-white" href="/login">Sign in</Link>
@@ -200,12 +200,20 @@ function Landing() {
       </nav>
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-[1fr_460px] lg:items-center">
         <div>
-          <p className="mb-4 inline-flex rounded-full bg-teal-100 px-3 py-1 text-sm font-semibold text-teal-800">AI appointment booking for clinics</p>
-          <h1 className="max-w-3xl text-4xl font-black leading-tight text-slate-950 md:text-6xl">Let AI handle clinic bookings while doctors run the day.</h1>
-          <p className="mt-5 max-w-2xl text-lg text-slate-600">A SaaS dashboard for appointments, patients, services, availability, billing, and an embeddable AI widget that books visits from any clinic website.</p>
+          <p className="mb-4 inline-flex rounded-full bg-teal-100 px-3 py-1 text-sm font-semibold text-teal-800">AI appointment booking for service businesses</p>
+          <h1 className="max-w-3xl text-4xl font-black leading-tight text-slate-950 md:text-6xl">Let AI handle bookings while your team runs the day.</h1>
+          <p className="mt-5 max-w-2xl text-lg text-slate-600">A SaaS dashboard for appointments, clients, services, availability, billing, and an embeddable AI widget for clinics, dental offices, spas, salons, and barber shops.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link className="rounded-lg gradient-brand px-5 py-3 font-semibold text-white" href="/signup">Create clinic</Link>
-            <Link className="rounded-lg border bg-white px-5 py-3 font-semibold text-slate-800" href="/widget/doctor-ia-clinic">Preview widget</Link>
+            <Link className="rounded-lg gradient-brand px-5 py-3 font-semibold text-white" href="/signup">Create business</Link>
+            <Link className="rounded-lg border bg-white px-5 py-3 font-semibold text-slate-800" href={`/widget/${clinicSettings.slug}`}>Preview widget</Link>
+          </div>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {businessVerticals.map((vertical) => (
+              <div key={vertical.id} className="rounded-lg border bg-white/80 p-3">
+                <strong className="text-sm text-slate-900">{vertical.name}</strong>
+                <p className="mt-1 text-xs text-slate-500">{vertical.services.slice(0, 2).join(", ")}</p>
+              </div>
+            ))}
           </div>
         </div>
         <div className="glass-card rounded-xl p-5">
@@ -221,7 +229,7 @@ function Auth({ mode }: { mode: "login" | "signup" }) {
     <main className="grid min-h-screen place-items-center gradient-mesh p-6">
       <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-sm">
         <Stethoscope className="mb-4 size-9 text-teal-700" />
-        <h1 className="text-2xl font-bold text-slate-950">{mode === "login" ? "Welcome back" : "Create your clinic account"}</h1>
+        <h1 className="text-2xl font-bold text-slate-950">{mode === "login" ? "Welcome back" : "Create your booking account"}</h1>
         <p className="mt-2 text-sm text-slate-500">This starter uses a local demo flow. Connect Supabase to enable real authentication.</p>
         <div className="mt-6 space-y-3">
           {mode === "signup" && <input className="w-full rounded-lg border px-3 py-2" placeholder="Full name" />}
@@ -240,18 +248,21 @@ function Onboarding() {
   return (
     <main className="grid min-h-screen place-items-center gradient-mesh p-6">
       <div className="w-full max-w-2xl rounded-xl bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-bold">Launch your clinic</h1>
+        <h1 className="text-2xl font-bold">Launch your booking business</h1>
         <div className="mt-6 grid gap-3 md:grid-cols-2">
-          <input className="rounded-lg border px-3 py-2" placeholder="Clinic name" defaultValue={clinicSettings.clinicName} />
+          <input className="rounded-lg border px-3 py-2" placeholder="Business name" defaultValue={clinicSettings.businessName} />
           <input className="rounded-lg border px-3 py-2" placeholder="Unique widget slug" defaultValue={clinicSettings.slug} />
           <select className="rounded-lg border px-3 py-2" defaultValue={clinicSettings.timezone}>
             <option>America/Santo_Domingo</option>
             <option>America/New_York</option>
             <option>Europe/Madrid</option>
           </select>
-          <input className="rounded-lg border px-3 py-2" placeholder="Doctor name" defaultValue={clinicSettings.doctorName} />
+          <select className="rounded-lg border px-3 py-2" defaultValue={clinicSettings.businessKind}>
+            {businessVerticals.map((vertical) => <option key={vertical.id} value={vertical.id}>{vertical.name}</option>)}
+          </select>
+          <input className="rounded-lg border px-3 py-2" placeholder="Provider or team name" defaultValue={clinicSettings.providerName} />
         </div>
-        <Link href="/app/dashboard" className="mt-6 inline-flex rounded-lg gradient-brand px-5 py-3 font-semibold text-white">Launch clinic</Link>
+        <Link href="/app/dashboard" className="mt-6 inline-flex rounded-lg gradient-brand px-5 py-3 font-semibold text-white">Launch business</Link>
       </div>
     </main>
   );
@@ -260,7 +271,7 @@ function Onboarding() {
 function Dashboard({ stats, appointments, compact = false }: { stats: { today: number; upcoming: number; completed: number; cancelled: number }; appointments: Appointment[]; compact?: boolean }) {
   return (
     <div className="space-y-6">
-      {!compact && <p className="text-slate-600">Manage appointment flow, patient records, services, and AI-assisted bookings from one place.</p>}
+      {!compact && <p className="text-slate-600">Manage appointment flow, client records, services, and AI-assisted bookings from one place.</p>}
       <div className="grid gap-4 md:grid-cols-4">
         <Stat label="Today" value={stats.today} icon={CalendarDays} />
         <Stat label="Upcoming" value={stats.upcoming} icon={Clock} />
@@ -368,6 +379,7 @@ function ServicesView() {
         <div key={service.id} className="rounded-xl bg-white p-5 shadow-sm">
           <Stethoscope className="mb-3 size-8 text-teal-700" />
           <strong>{service.name}</strong>
+          <span className="mt-2 inline-flex rounded-full bg-teal-50 px-2 py-1 text-xs font-semibold text-teal-700">{service.category}</span>
           <p className="mt-2 text-sm text-slate-500">{service.description}</p>
           <div className="mt-4 flex justify-between text-sm font-semibold">
             <span>{service.duration} min</span>
@@ -424,7 +436,7 @@ function Billing() {
         <div key={plan} className="rounded-xl bg-white p-5 shadow-sm">
           <h2 className="text-lg font-bold">{plan}</h2>
           <strong className="mt-4 block text-3xl">{index === 0 ? "$0" : index === 1 ? "$49" : "$149"}</strong>
-          <p className="mt-2 text-sm text-slate-500">Appointments, patient records, AI widget, and clinic controls.</p>
+          <p className="mt-2 text-sm text-slate-500">Appointments, client records, AI widget, and business controls.</p>
         </div>
       ))}
     </div>
@@ -434,10 +446,10 @@ function Billing() {
 function Profile() {
   return (
     <div className="rounded-xl bg-white p-5 shadow-sm">
-      <h2 className="font-bold">Clinic profile</h2>
+      <h2 className="font-bold">Business profile</h2>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
-        <input className="rounded-lg border px-3 py-2" defaultValue={clinicSettings.doctorName} />
-        <input className="rounded-lg border px-3 py-2" defaultValue={clinicSettings.clinicName} />
+        <input className="rounded-lg border px-3 py-2" defaultValue={clinicSettings.providerName} />
+        <input className="rounded-lg border px-3 py-2" defaultValue={clinicSettings.businessName} />
         <input className="rounded-lg border px-3 py-2" defaultValue={clinicSettings.timezone} />
         <input className="rounded-lg border px-3 py-2" defaultValue={clinicSettings.slug} />
       </div>
@@ -463,14 +475,47 @@ function WidgetPanel({ addDemoAppointment, selectedDate, selectedService, setSel
   setSelectedDate: (value: string) => void;
   setSelectedService: (value: string) => void;
 }) {
+  const [message, setMessage] = useState("");
+  const [reply, setReply] = useState("Hi, I can help book a visit or answer questions about services, hours, and availability.");
+  const [isAsking, setIsAsking] = useState(false);
+
+  const askAgent = async () => {
+    if (!message.trim()) return;
+    setIsAsking(true);
+    try {
+      const response = await fetch("/api/widget/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      const data = await response.json();
+      setReply(data.reply || "I can help you choose a service, date, and time.");
+    } catch {
+      setReply("I can help you choose a service, date, and time. Please try again.");
+    } finally {
+      setIsAsking(false);
+    }
+  };
+
   return (
     <div className="overflow-hidden rounded-xl bg-white shadow-2xl">
       <div className="gradient-brand p-4 text-white">
-        <strong className="flex items-center gap-2"><Bot className="size-5" /> Doctor IA booking assistant</strong>
-        <p className="mt-1 text-sm text-white/80">Book an appointment or ask a clinic question.</p>
+        <strong className="flex items-center gap-2"><Bot className="size-5" /> Booking IA assistant</strong>
+        <p className="mt-1 text-sm text-white/80">Book an appointment or ask a service question.</p>
       </div>
       <div className="space-y-3 p-4">
-        <div className="rounded-lg bg-slate-100 p-3 text-sm">Hi, I can help you book a visit. Choose a service and date.</div>
+        <div className="rounded-lg bg-slate-100 p-3 text-sm">{reply}</div>
+        <div className="flex gap-2">
+          <input
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            className="min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm"
+            placeholder="Ask to book, reschedule, or compare services..."
+          />
+          <button onClick={askAgent} className="rounded-lg border px-3 py-2 text-sm font-semibold text-teal-700" disabled={isAsking}>
+            {isAsking ? "..." : "Ask"}
+          </button>
+        </div>
         <select value={selectedService} onChange={(event) => setSelectedService(event.target.value)} className="w-full rounded-lg border px-3 py-2">
           {services.map((service) => <option key={service.id}>{service.name}</option>)}
         </select>

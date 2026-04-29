@@ -25,14 +25,24 @@ export type Patient = {
 export type ClinicService = {
   id: string;
   name: string;
+  category: string;
   duration: number;
   price?: number;
   description: string;
 };
 
+export type BusinessKind = "medical" | "dental" | "spa" | "salon" | "barbershop";
+
 export type ClinicSettings = {
-  clinicName: string;
-  doctorName: string;
+  businessName: string;
+  providerName: string;
+  businessKind: BusinessKind;
+  labels: {
+    business: string;
+    provider: string;
+    client: string;
+    services: string;
+  };
   slug: string;
   timezone: string;
   themeColor: string;
